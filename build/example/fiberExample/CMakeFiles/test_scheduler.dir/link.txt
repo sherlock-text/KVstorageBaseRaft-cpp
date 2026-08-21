@@ -1,0 +1,1 @@
+/usr/bin/c++ -g CMakeFiles/test_scheduler.dir/test_scheduler.cpp.o -o /mnt/d/project/cache/KVstorageBaseRaft-cpp/bin/test_scheduler   -L/mnt/d/project/cache/KVstorageBaseRaft-cpp/lib  -Wl,-rpath,/mnt/d/project/cache/KVstorageBaseRaft-cpp/lib /mnt/d/project/cache/KVstorageBaseRaft-cpp/lib/libfiber_lib.a -lpthread -ldl -ldl 

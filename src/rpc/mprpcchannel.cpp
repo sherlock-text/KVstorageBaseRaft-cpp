@@ -83,7 +83,8 @@ void MprpcChannel::CallMethod(const google::protobuf::MethodDescriptor* method,
 
   // 发送rpc请求
   //失败会重试连接再发送，重试连接失败会直接return
-  while (-1 == send(m_clientFd, send_rpc_str.c_str(), send_rpc_str.size(), 0)) {
+  // 使用 MSG_NOSIGNAL 避免 send 到已关闭的 socket 时触发 SIGPIPE 导致进程退出
+  while (-1 == send(m_clientFd, send_rpc_str.c_str(), send_rpc_str.size(), MSG_NOSIGNAL)) {
     char errtxt[512] = {0};
     sprintf(errtxt, "send error! errno:%d", errno);
     std::cout << "尝试重新连接，对方ip：" << m_ip << " 对方端口" << m_port << std::endl;
@@ -148,6 +149,11 @@ bool MprpcChannel::newConnect(const char* ip, uint16_t port, string* errMsg) {
     return false;
   }
   m_clientFd = clientfd;
+  // 设置接收超时，防止 raft 共识卡住时 recv 永久阻塞
+  struct timeval tv;
+  tv.tv_sec = 3;   // 3秒超时（raft 共识超时是500ms，这里给足够余量）
+  tv.tv_usec = 0;
+  setsockopt(clientfd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
   return true;
 }
 

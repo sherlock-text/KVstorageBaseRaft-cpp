@@ -1,0 +1,1 @@
+/usr/bin/c++ -g CMakeFiles/consumer.dir/callFriendService.cpp.o CMakeFiles/consumer.dir/__/friend.pb.cc.o -o /mnt/d/project/cache/KVstorageBaseRaft-cpp/bin/consumer   -L/mnt/d/project/cache/KVstorageBaseRaft-cpp/lib  -Wl,-rpath,/mnt/d/project/cache/KVstorageBaseRaft-cpp/lib /mnt/d/project/cache/KVstorageBaseRaft-cpp/lib/librpc_lib.a -lprotobuf -lboost_serialization 

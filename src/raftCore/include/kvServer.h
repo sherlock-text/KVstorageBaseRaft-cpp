@@ -20,7 +20,7 @@
 #include <unordered_map>
 #include "kvServerRPC.pb.h"
 #include "raft.h"
-#include "skipList.h"
+#include "rocksdbStore.h"
 
 class KvServer : raftKVRpcProctoc::kvServerRpc {
  private:
@@ -32,7 +32,7 @@ class KvServer : raftKVRpcProctoc::kvServerRpc {
 
   // Your definitions here.
   std::string m_serializedKVData;  // todo ： 序列化后的kv数据，理论上可以不用，但是目前没有找到特别好的替代方法
-  SkipList<std::string, std::string> m_skipList;
+  RocksdbStore<std::string, std::string> m_skipList;
   std::unordered_map<std::string, std::string> m_kvDB;
 
   std::unordered_map<int, LockQueue<Op> *> waitApplyCh;

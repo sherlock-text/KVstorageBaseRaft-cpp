@@ -1,0 +1,1 @@
+/usr/bin/c++ -g CMakeFiles/test_hook.dir/test_hook.cpp.o -o /mnt/d/project/cache/KVstorageBaseRaft-cpp/bin/test_hook   -L/mnt/d/project/cache/KVstorageBaseRaft-cpp/lib  -Wl,-rpath,/mnt/d/project/cache/KVstorageBaseRaft-cpp/lib /mnt/d/project/cache/KVstorageBaseRaft-cpp/lib/libfiber_lib.a -lpthread -ldl -ldl 

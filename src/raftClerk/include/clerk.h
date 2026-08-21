@@ -21,7 +21,9 @@ class Clerk {
       m_servers;  //保存所有raft节点的fd //todo：全部初始化为-1，表示没有连接上
   std::string m_clientId;
   int m_requestId;
-  int m_recentLeaderId;  //只是有可能是领导
+
+ public:
+  int m_recentLeaderId;  //只是有可能是领导,public 以便 worker 共享 leader 提示
 
   std::string Uuid() {
     return std::to_string(rand()) + std::to_string(rand()) + std::to_string(rand()) + std::to_string(rand());
